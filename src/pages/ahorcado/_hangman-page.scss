@@ -1,0 +1,81 @@
+@use "../../styles/mixins" as mixins;
+
+.page.hangman-page {
+  overflow-y: auto;
+}
+
+.hangman-layout {
+  align-items: center;
+}
+
+.hangman-game {
+  display: flex;
+  flex: 0 1 22rem;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kg-gap-md);
+  width: min(100%, 22rem);
+  text-align: center;
+}
+
+.hangman-panel {
+  align-items: stretch;
+  width: min(100%, 17rem);
+}
+
+.hangman-word {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.hangman-word__letter {
+  min-width: 1.25rem;
+  border-bottom: 2px solid var(--kg-color-tertiary);
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  font-weight: 700;
+}
+
+.hangman-misses {
+  min-height: 1.5em;
+  margin: 0;
+  text-align: center;
+  color: var(--kg-text-muted);
+}
+
+.hangman-score__list {
+  width: 100%;
+}
+
+.hangman-action,
+.keyboard-toggle {
+  width: 100%;
+}
+
+@include mixins.down("mobile") {
+  .hangman-layout {
+    gap: var(--kg-gap-md);
+  }
+
+  .hangman-game {
+    flex-basis: 100%;
+    gap: var(--kg-gap-sm);
+  }
+
+  .hangman-panel {
+    width: min(100%, 20rem);
+  }
+}
+
+@media (max-height: 46rem) {
+  .hangman-layout {
+    gap: var(--kg-gap-md);
+  }
+
+  .hangman-game,
+  .hangman-panel {
+    gap: var(--kg-gap-sm);
+  }
+}

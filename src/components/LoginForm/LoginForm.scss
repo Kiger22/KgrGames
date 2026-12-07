@@ -1,0 +1,202 @@
+.login-form {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: min(100%, 25rem);
+  min-height: clamp(20rem, 54vh, 26.25rem);
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  overflow: visible;
+  border: 1px solid color-mix(in srgb, var(--kg-color-tertiary) 32%, transparent);
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--kg-bg-surface-raised) 76%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--kg-shadow-card);
+  text-align: center;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--kg-shadow-card-hover);
+  }
+
+  input {
+    width: min(100%, 18rem);
+    min-height: 3.25rem;
+    align-self: center;
+    padding: 0.8rem 1.15rem;
+    border: 1px solid color-mix(in srgb, var(--kg-color-tertiary) 28%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--kg-bg-primary) 55%, transparent);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    box-shadow: 0.25rem 0.25rem 1.5rem rgb(0 0 0 / 18%);
+    color: var(--kg-text-secondary);
+    font-family: var(--kg-font-family-secondary);
+    font-weight: 500;
+    transition: background-color 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+
+    &:hover,
+    &:focus {
+      border-color: var(--kg-color-accent-hover);
+      background: color-mix(in srgb, var(--kg-bg-surface) 70%, transparent);
+      box-shadow: 0.25rem 0.25rem 1.5rem rgb(0 0 0 / 28%);
+    }
+
+    &::placeholder {
+      color: var(--kg-text-muted);
+      opacity: 0.9;
+    }
+  }
+}
+
+.login-form__decoration {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid color-mix(in srgb, var(--kg-color-tertiary) 30%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--kg-color-tertiary) 15%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0.6rem 0.6rem 2rem rgb(0 0 0 / 16%);
+  pointer-events: none;
+
+  &--one {
+    top: -1.5rem;
+    left: -2rem;
+    width: 5rem;
+    height: 5rem;
+  }
+
+  &--two {
+    right: -1.5rem;
+    bottom: -1.5rem;
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  &--three {
+    top: 35%;
+    right: -2.7rem;
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+}
+
+.login-form__greeting {
+  margin: 0 0 0.35rem;
+  color: var(--kg-text-secondary);
+  font-family: var(--kg-font-primary);
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+.login-form__hint {
+  margin: 0 0 0.65rem;
+  color: var(--kg-text-muted);
+  font-family: var(--kg-font-family-secondary);
+  font-size: 0.75rem;
+}
+
+.login-form__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.login-form .login-form__submit {
+  width: 9.5rem;
+  min-height: 2.75rem;
+  align-self: center;
+  margin-top: 0.35rem;
+  border: 1px solid var(--kg-color-tertiary);
+  border-radius: 999px;
+  background: var(--kg-color-tertiary);
+  color: var(--kg-bg-primary);
+  font-size: 0.5rem;
+  box-shadow: 0.25rem 0.25rem 1rem rgb(0 0 0 / 22%);
+
+  &:hover:not(:disabled) {
+    background: transparent;
+    color: var(--kg-color-accent-hover);
+  }
+}
+
+.login-form__error {
+  margin: -0.5rem 0 0.2rem;
+  color: var(--kg-color-error);
+  font-family: var(--kg-font-family-secondary);
+  font-size: 0.75rem;
+}
+
+.login-form__message {
+  margin: 0.2rem 0 0;
+  color: var(--kg-text-muted);
+  font-family: var(--kg-font-family-secondary);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 40rem) {
+  .login-form {
+    width: min(100%, 23rem);
+    padding: clamp(1.5rem, 7vw, 2.5rem);
+  }
+
+  .login-form__decoration {
+    &--one {
+      left: -1rem;
+    }
+
+    &--three {
+      right: -1.5rem;
+      width: 4rem;
+      height: 4rem;
+    }
+  }
+}
+
+@media (max-height: 46rem) {
+  .login-form {
+    min-height: 0;
+    gap: 0.4rem;
+    padding-block: 0.85rem;
+  }
+
+  .login-form__hint {
+    margin-bottom: 0.25rem;
+  }
+
+  .login-form input {
+    min-height: 2.7rem;
+  }
+
+  .login-form .login-form__submit {
+    min-height: 2.45rem;
+    margin-top: 0.15rem;
+  }
+
+  .login-form__decoration {
+    &--one {
+      top: -0.5rem;
+      width: 3rem;
+      height: 3rem;
+    }
+
+    &--two {
+      width: 3rem;
+      height: 3rem;
+    }
+
+    &--three {
+      width: 3.25rem;
+      height: 3.25rem;
+    }
+  }
+}

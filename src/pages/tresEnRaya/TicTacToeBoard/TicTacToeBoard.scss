@@ -1,0 +1,112 @@
+.tic-tac-toe-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, clamp(4.5rem, 18vw, 7rem));
+  width: max-content;
+  gap: 0.35rem;
+}
+
+.tic-tac-toe-board::before {
+  position: absolute;
+  z-index: 0;
+  background:
+    linear-gradient(var(--kg-color-secondary), var(--kg-color-secondary)) 0 calc(33.333333% - 0.2333rem) / 100% 0.35rem no-repeat,
+    linear-gradient(var(--kg-color-secondary), var(--kg-color-secondary)) 0 calc(66.666667% - 0.1167rem) / 100% 0.35rem no-repeat,
+    linear-gradient(var(--kg-color-secondary), var(--kg-color-secondary)) calc(33.333333% - 0.2333rem) 0 / 0.35rem 100% no-repeat,
+    linear-gradient(var(--kg-color-secondary), var(--kg-color-secondary)) calc(66.666667% - 0.1167rem) 0 / 0.35rem 100% no-repeat;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+}
+
+.tic-tac-toe-winning-line {
+  position: absolute;
+  z-index: 2;
+  border-radius: 999px;
+  background: var(--kg-color-tertiary);
+  box-shadow: 0 0 0.35rem var(--kg-color-tertiary);
+  pointer-events: none;
+}
+
+.tic-tac-toe-board--row-0 .tic-tac-toe-winning-line,
+.tic-tac-toe-board--row-1 .tic-tac-toe-winning-line,
+.tic-tac-toe-board--row-2 .tic-tac-toe-winning-line {
+  left: 16%;
+  width: 68%;
+  height: 0.25rem;
+  transform: translateY(-50%);
+}
+
+.tic-tac-toe-board--row-0 .tic-tac-toe-winning-line {
+  top: 16%;
+}
+
+.tic-tac-toe-board--row-1 .tic-tac-toe-winning-line {
+  top: 50%;
+}
+
+.tic-tac-toe-board--row-2 .tic-tac-toe-winning-line {
+  top: 84%;
+}
+
+.tic-tac-toe-board--column-0 .tic-tac-toe-winning-line,
+.tic-tac-toe-board--column-1 .tic-tac-toe-winning-line,
+.tic-tac-toe-board--column-2 .tic-tac-toe-winning-line {
+  top: 16%;
+  width: 0.25rem;
+  height: 68%;
+  transform: translateX(-50%);
+}
+
+.tic-tac-toe-board--column-0 .tic-tac-toe-winning-line {
+  left: 16%;
+}
+
+.tic-tac-toe-board--column-1 .tic-tac-toe-winning-line {
+  left: 50%;
+}
+
+.tic-tac-toe-board--column-2 .tic-tac-toe-winning-line {
+  left: 84%;
+}
+
+.tic-tac-toe-board--diagonal-descending .tic-tac-toe-winning-line,
+.tic-tac-toe-board--diagonal-ascending .tic-tac-toe-winning-line {
+  top: 50%;
+  left: 50%;
+  width: 96%;
+  height: 0.25rem;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.tic-tac-toe-board--diagonal-ascending .tic-tac-toe-winning-line {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.tic-tac-toe-cell {
+  display: grid;
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--kg-text-secondary);
+  font-family: var(--kg-font-family-secondary);
+  font-size: clamp(2.5rem, 10vw, 4.5rem);
+  font-weight: 700;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &--x {
+    color: var(--kg-color-player-x);
+  }
+
+  &--o {
+    color: var(--kg-color-player-o);
+  }
+}

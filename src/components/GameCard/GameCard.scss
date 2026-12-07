@@ -1,0 +1,135 @@
+.game-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  overflow: hidden;
+  width: clamp(11rem, 22vw, 15rem);
+  height: calc(clamp(11rem, 22vw, 15rem) + 8.125rem);
+  border: 1px solid color-mix(in srgb, var(--kg-color-tertiary) 32%, transparent);
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--kg-bg-surface-raised) 76%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--kg-shadow-card);
+  text-align: center;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+
+  &::before,
+  &::after {
+    position: absolute;
+    z-index: -1;
+    border: 1px solid color-mix(in srgb, var(--kg-color-tertiary) 24%, transparent);
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--kg-color-tertiary) 12%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    content: "";
+    pointer-events: none;
+  }
+
+  &::before {
+    top: -1.5rem;
+    right: -1.25rem;
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  &::after {
+    bottom: -1.25rem;
+    left: -1.25rem;
+    width: 4rem;
+    height: 4rem;
+  }
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-3px);
+    box-shadow: var(--kg-shadow-card-hover);
+  }
+}
+
+.game-card__link {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  grid-template-rows: 4fr 3fr;
+  height: 100%;
+  padding-top: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.game-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0.5rem 0.25rem 0.25rem;
+  object-fit: contain;
+}
+
+.game-card__content {
+  display: grid;
+  grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  min-height: 0;
+  padding: 0.5rem 0.8rem;
+
+  h2 {
+    margin: 0;
+    color: var(--kg-color-secondary);
+    font-family: var(--kg-font-primary);
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+
+  p {
+    margin: 0;
+    color: var(--kg-text-muted);
+    font-family: var(--kg-font-family-secondary);
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .game-card {
+    width: 100%;
+    height: calc(clamp(5rem, 20vw, 8rem) + 5.1875rem + 2px);
+  }
+
+  .game-card__link {
+    grid-template-rows: 4fr 3fr;
+  }
+
+  .game-card__image {
+    padding: 0.5rem 0.15rem 0.15rem;
+  }
+
+  .game-card__content {
+    padding: 0.5rem;
+
+    h2 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.7rem;
+    }
+  }
+}
+
+@media (max-height: 46rem) {
+  .game-card {
+    height: calc(clamp(5rem, 22vh, 9rem) + 8.125rem + 2px);
+  }
+}
+
+@media (max-height: 46rem) and (max-width: 40rem) {
+  .game-card {
+    height: calc(clamp(4rem, 20vh, 8rem) + 5.1875rem + 2px);
+  }
+}

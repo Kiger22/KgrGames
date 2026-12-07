@@ -1,0 +1,47 @@
+.theme-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--kg-gap-sm);
+  white-space: nowrap;
+}
+
+.theme-switch__button {
+  display: inline-flex;
+  align-items: center;
+  width: 4rem;
+  height: 2rem;
+  padding: 0.2rem;
+  border: 2px solid var(--kg-color-tertiary);
+  border-radius: var(--kg-radius-control);
+  background: transparent;
+  cursor: pointer;
+
+  &[aria-pressed="true"] {
+    justify-content: flex-end;
+  }
+}
+
+.theme-switch__knob {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0.1rem;
+  background: var(--kg-color-tertiary);
+}
+
+@media (max-height: 46rem) {
+  .theme-switch {
+    gap: 0.25rem;
+    font-size: 0.8rem;
+  }
+
+  .theme-switch__button {
+    width: 3rem;
+    height: 1.5rem;
+    padding: 0.1rem;
+  }
+
+  .theme-switch__knob {
+    width: 1rem;
+    height: 1rem;
+  }
+}

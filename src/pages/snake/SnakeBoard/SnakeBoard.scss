@@ -1,0 +1,41 @@
+@use "../../../styles/mixins" as mixins;
+
+.snake-board {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  width: min(78vw, 24rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 3px solid var(--kg-color-tertiary);
+  border-radius: var(--kg-radius-control);
+  background: transparent;
+}
+
+.snake-cell {
+  border: 1px solid transparent;
+
+  &--snake {
+    background: var(--kg-color-secondary);
+  }
+
+  &--head,
+  &--food {
+    background: var(--kg-color-tertiary);
+  }
+
+  &--food {
+    border: 0.2rem solid var(--kg-bg-primary);
+  }
+}
+
+@include mixins.down("mobile") {
+  .snake-board {
+    width: min(85vw, 24rem);
+  }
+}
+
+@media (max-height: 46rem) {
+  .snake-board {
+    width: min(40vh, 15rem);
+  }
+}

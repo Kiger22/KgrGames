@@ -1,0 +1,160 @@
+.header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kg-gap-lg);
+  width: 100%;
+  padding: 1.75rem clamp(1rem, 4vw, 3rem) 1.25rem;
+  background: var(--kg-bg-primary);
+}
+
+.header__logo {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+
+  img {
+    display: block;
+    width: 6.5rem;
+    height: auto;
+  }
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  margin-right: 2rem;
+}
+
+.header__nav-link {
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--kg-radius-control);
+
+  img {
+    width: 2.75rem;
+    height: 2.75rem;
+    object-fit: contain;
+  }
+
+  &:hover {
+    border-color: var(--kg-color-tertiary);
+    background: var(--kg-bg-surface-raised);
+  }
+
+  &.is-active {
+    background: transparent;
+    border-color: var(--kg-color-tertiary);
+  }
+}
+
+.header__music-toggle {
+  padding: 0;
+  background: transparent;
+  color: var(--kg-color-tertiary);
+  cursor: pointer;
+
+  svg {
+    display: block;
+    width: 3.5rem;
+    height: 3.5rem;
+    fill: currentColor;
+  }
+
+  svg path:not(:first-child) {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2;
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.65;
+  }
+}
+
+@media (max-width: 40rem) {
+  .header {
+    padding: 1.25rem var(--kg-padding-md) var(--kg-padding-sm);
+  }
+
+  .header__nav {
+    gap: var(--kg-gap-md);
+    margin-right: 0;
+  }
+
+  .header__logo img {
+    width: 3.5rem;
+  }
+
+  .header__nav-link img {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .header__music-toggle svg {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+@media (max-height: 46rem) and (min-width: 40.001rem) {
+  .header {
+    padding-top: 0.75rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .header__logo img {
+    width: 4.5rem;
+  }
+
+  .header__nav {
+    gap: 0.75rem;
+  }
+
+  .header__nav-link {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+  }
+
+  .header__nav-link img,
+  .header__music-toggle svg {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .header__music-toggle svg {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+@media (max-height: 46rem) and (max-width: 40rem) {
+  .header {
+    padding-top: 0.75rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .header__logo img {
+    width: 2.75rem;
+  }
+
+  .header__nav-link img,
+  .header__music-toggle svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .header__music-toggle svg {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+}

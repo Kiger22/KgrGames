@@ -1,0 +1,101 @@
+@use "./styles/tokens" as tokens;
+
+@import url("https://fonts.googleapis.com/css2?family=Jockey+One&family=Press+Start+2P&family=Ubuntu:wght@400;500;700&display=swap");
+
+:root {
+  @each $name, $value in tokens.$kg-spacing {
+    --kg-gap-#{$name}: #{$value};
+    --kg-padding-#{$name}: #{$value};
+    --kg-margin-#{$name}: #{$value};
+  }
+
+  --kg-font-primary: "Press Start 2P", monospace;
+  --kg-font-family-primary: "Jockey One", "Ubuntu", sans-serif;
+  --kg-font-family-secondary: "Ubuntu", Arial, sans-serif;
+  --kg-color-primary: #151d3c;
+  --kg-color-secondary: #e5aed2;
+  --kg-color-tertiary: #ab3582;
+  --kg-color-player-x: #8bc4ff;
+  --kg-color-player-o: #ff8dcc;
+  --kg-color-error: #ff9aaf;
+  --kg-radius-control: 0.15rem;
+  --kg-shadow-card: 1.25rem 1.25rem 2.5rem -1.5rem rgb(0 0 0 / 45%);
+  --kg-shadow-card-hover: 1.4rem 1.4rem 2.8rem -1.5rem rgb(0 0 0 / 52%);
+  --kg-bg-primary: var(--kg-color-primary);
+  --kg-bg-surface: var(--kg-color-primary);
+  --kg-bg-surface-raised: #202b50;
+  --kg-text-secondary: var(--kg-color-secondary);
+  --kg-text-muted: #c6d0f2;
+  --kg-color-accent-hover: var(--kg-color-secondary);
+  --kg-color-border: var(--kg-color-tertiary);
+  --kg-color-focus: #f8d76e;
+}
+
+body[data-theme="dark"] {
+  --kg-color-primary: #101827;
+  --kg-bg-primary: var(--kg-color-primary);
+  --kg-bg-surface: #1b293d;
+  --kg-bg-surface-raised: #263a54;
+  --kg-text-secondary: #f5f7fb;
+  --kg-text-muted: #c0cede;
+  --kg-color-tertiary: #d83f91;
+  --kg-color-accent-hover: var(--kg-color-player-o);
+  --kg-color-border: #d83f91;
+  --kg-color-focus: #ffe083;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  min-width: 320px;
+  overflow: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  height: 100%;
+  min-width: 320px;
+  overflow: hidden;
+  margin: 0;
+  background: var(--kg-bg-primary);
+  color: var(--kg-text-secondary);
+  font-family: var(--kg-font-family-primary);
+  line-height: 1.5;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--kg-color-focus);
+  outline-offset: 3px;
+}
+
+#root {
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

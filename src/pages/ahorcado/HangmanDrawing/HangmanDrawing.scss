@@ -1,0 +1,25 @@
+@use "../../../styles/mixins" as mixins;
+
+.hangman-drawing {
+  width: min(100%, 22rem);
+  height: clamp(12rem, 38vh, 22rem);
+}
+
+.hangman-scaffold,
+.hangman-part {
+  fill: none;
+  stroke: var(--kg-text-secondary);
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.hangman-part {
+  stroke: var(--kg-color-tertiary);
+}
+
+@include mixins.down("mobile") {
+  .hangman-drawing {
+    width: min(100%, 16rem);
+    height: clamp(10rem, 30vh, 16rem);
+  }
+}

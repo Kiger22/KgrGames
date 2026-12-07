@@ -1,0 +1,47 @@
+@use "sass:map";
+@use "./tokens" as tokens;
+
+@mixin down($name) {
+  @if not map.has-key(tokens.$kg-breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`.";
+  }
+
+  @media (max-width: map.get(tokens.$kg-breakpoints, $name) - 0.02rem) {
+    @content;
+  }
+}
+@mixin button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--kg-color-tertiary);
+  border-radius: var(--kg-radius-control);
+  background: var(--kg-color-tertiary);
+  color: var(--kg-bg-primary);
+  font-family: var(--kg-font-primary);
+  font-size: 0.55rem;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 rgb(0 0 0 / 35%);
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+
+  &:hover:not(:disabled) {
+    background: var(--kg-color-accent-hover);
+    color: var(--kg-color-tertiary);
+  }
+
+  &:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 rgb(0 0 0 / 35%);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}

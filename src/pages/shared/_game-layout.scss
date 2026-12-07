@@ -1,0 +1,15 @@
+.game-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tic-tac-toe-layout,
+.snake-layout,
+.hangman-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}

@@ -1,0 +1,62 @@
+@use "../../styles/mixins" as mixins;
+
+.snake-layout {
+  align-items: flex-start;
+}
+
+.snake-panel {
+  align-items: stretch;
+  width: min(100%, 17rem);
+}
+
+.snake-action {
+  width: 100%;
+}
+
+@include mixins.down("mobile") {
+  .snake-layout {
+    gap: var(--kg-gap-sm);
+  }
+
+  .snake-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--kg-gap-xs);
+    width: min(100%, 18rem);
+
+    .game-status,
+    .score-list,
+    .button {
+      grid-column: 1 / -1;
+    }
+
+    .game-status {
+      text-align: center;
+    }
+
+    .score-list {
+      flex-direction: row;
+      justify-content: space-around;
+      gap: var(--kg-gap-sm);
+      padding: 0;
+    }
+
+    .snake-controls {
+      grid-column: 1 / -1;
+      gap: 0.2rem;
+    }
+
+  }
+}
+
+@media (max-height: 46rem) {
+  .snake-panel {
+    gap: 0.25rem;
+
+    .score-list {
+      gap: 0.25rem;
+    }
+
+  }
+}
